@@ -11,7 +11,7 @@ export default function Hero() {
   };
 
   return (
-    <section style={heroStyle}>
+    <div style={heroStyle}>
       <div>
         <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.75rem', fontWeight: 400, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
           Hi, I'm <span style={{ fontStyle: 'italic', fontWeight: 600 }}>{profile.name}</span>
@@ -33,6 +33,6 @@ export default function Hero() {
           GitHub Profile
         </a>
       </div>
-    </section>
+    </div>
   );
 }

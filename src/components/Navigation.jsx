@@ -38,32 +38,39 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    const updateActiveSection = () => {
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 24) {
+        setActiveSection(navItems[navItems.length - 1].id);
+        return;
+      }
+
+      let current = navItems[0].id;
+      for (const item of navItems) {
+        const section = document.getElementById(item.id);
+        if (section && section.getBoundingClientRect().top <= 140) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      updateActiveSection();
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateActiveSection);
+    };
   }, []);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-150px 0px -150px 0px', threshold: 0 }
-    );
-    
-    navItems.forEach((item) => {
-      const section = document.getElementById(item.id);
-      if (section) observer.observe(section);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const hasSolidBackdrop = isScrolled || (isMobile && isMobileMenuOpen);
 
   return (
     <nav
@@ -72,11 +79,15 @@ export default function Navigation() {
         top: 0,
         left: 0,
         right: 0,
-        backgroundColor: isScrolled ? (isDark ? 'rgba(20, 20, 25, 0.95)' : 'rgba(250, 248, 245, 0.95)') : 'transparent',
-        backdropFilter: isScrolled ? 'blur(10px)' : 'none',
-        borderBottom: isScrolled ? `1px solid ${isDark ? 'var(--bg-dark-200)' : 'var(--bg-oat-200)'}` : 'none',
+        backgroundColor: hasSolidBackdrop
+          ? (isDark ? 'rgba(20, 20, 26, 0.98)' : 'rgba(250, 248, 245, 0.98)')
+          : 'transparent',
+        backdropFilter: hasSolidBackdrop ? 'blur(12px)' : 'none',
+        borderBottom: hasSolidBackdrop
+          ? `1px solid ${isDark ? 'var(--bg-dark-200)' : 'var(--bg-oat-200)'}`
+          : 'none',
         zIndex: 1000,
-        transition: 'all 0.3s ease',
+        transition: 'background-color 0.25s ease, border-color 0.25s ease',
         padding: '0 1.5rem'
       }}
     >
@@ -178,8 +189,11 @@ export default function Navigation() {
             display: 'flex',
             flexDirection: 'column',
             gap: '0',
-            backgroundColor: isDark ? 'rgba(20, 20, 25, 0.98)' : 'rgba(250, 248, 245, 0.98)',
+            margin: '0 -1.5rem',
+            backgroundColor: isDark ? '#14141A' : '#FAF8F5',
             borderTop: `1px solid ${isDark ? 'var(--bg-dark-200)' : 'var(--bg-oat-200)'}`,
+            borderBottom: `1px solid ${isDark ? 'var(--bg-dark-200)' : 'var(--bg-oat-200)'}`,
+            boxShadow: isDark ? '0 10px 24px rgba(0, 0, 0, 0.45)' : '0 10px 24px rgba(0, 0, 0, 0.08)',
             animation: 'slideDown 0.2s ease'
           }}
         >

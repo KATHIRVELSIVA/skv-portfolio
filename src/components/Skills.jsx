@@ -3,7 +3,7 @@ import { portfolioData } from '../data/portfolioData';
 
 export default function Skills() {
   return (
-    <section className="profile-section">
+    <div className="profile-section">
       <h2 className="section-title">Technical Ecosystem</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
         {portfolioData.skills.map((skillGroup, index) => (
@@ -19,6 +19,6 @@ export default function Skills() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

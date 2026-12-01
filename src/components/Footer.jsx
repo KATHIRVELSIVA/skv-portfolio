@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer style={footerStyle}>
+    <footer className="portfolio-footer" style={footerStyle}>
       &copy; {new Date().getFullYear()} {portfolioData.profile.name}. All rights reserved.
     </footer>
   );

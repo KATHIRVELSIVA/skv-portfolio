@@ -47,9 +47,10 @@ export default function Projects() {
   }, []);
 
   const currentAchievement = portfolioData.achievements[currentAchievementIndex];
+  const linkLabels = { github: 'GitHub', demo: 'Demo' };
 
   return (
-    <section className="profile-section" style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+    <div className="profile-section" style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
       <div>
         <h2 className="section-title">Featured Production Builds</h2>
 
@@ -102,10 +103,11 @@ export default function Projects() {
         </p>
 
         {/* Projects Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+        <div className="projects-grid">
           {filteredProjects.map((project, index) => (
             <div
-              key={index}
+              key={project.title}
+              className={filteredProjects.length % 2 === 1 && index === 0 ? 'project-card-featured' : ''}
               style={{
                 border: '1px solid var(--bg-oat-200)',
                 padding: '1.5rem',
@@ -118,9 +120,9 @@ export default function Projects() {
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem' }}>
                   <h3 style={{ fontFamily: 'var(--font-serif)', fontStyle: 'italic', fontSize: '1.15rem' }}>{project.title}</h3>
-                  <span style={{ fontSize: '0.7rem', fontFamily: 'monospace', color: 'var(--text-light)' }}>{project.duration}</span>
+                  <span style={{ fontSize: '0.7rem', fontFamily: 'monospace', color: 'var(--text-light)', whiteSpace: 'nowrap', flexShrink: 0 }}>{project.duration}</span>
                 </div>
                 <p style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-sage)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{project.role}</p>
                 <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontWeight: 300, lineHeight: '1.5' }}>{project.description}</p>
@@ -128,9 +130,10 @@ export default function Projects() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                   {project.tags.map((tag, i) => (
-                    <span
+                    <button
+                      type="button"
                       key={i}
-                      onClick={() => setSelectedTag(tag)}
+                      onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
                       style={{
                         fontSize: '0.65rem',
                         fontFamily: 'monospace',
@@ -144,7 +147,7 @@ export default function Projects() {
                       className={`project-tag ${selectedTag === tag ? 'active' : ''}`}
                     >
                       {tag}
-                    </span>
+                    </button>
                   ))}
                 </div>
                 {project.links && Object.keys(project.links).length > 0 && (
@@ -166,7 +169,7 @@ export default function Projects() {
                         }}
                         className="project-link"
                       >
-                        {key.charAt(0).toUpperCase() + key.slice(1)}
+                        {linkLabels[key] || key.charAt(0).toUpperCase() + key.slice(1)}
                       </a>
                     ))}
                   </div>
@@ -198,8 +201,7 @@ export default function Projects() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              animation: 'slideIn 0.5s ease',
-              position: 'relative'
+              animation: 'slideIn 0.5s ease'
             }}
           >
             <div>
@@ -215,32 +217,31 @@ export default function Projects() {
             </div>
 
             {currentAchievement.credentialUrl && (
-              <a
-                href={currentAchievement.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  position: 'absolute',
-                  bottom: '0.75rem',
-                  right: '0.75rem',
-                  fontSize: '0.65rem',
-                  fontFamily: 'monospace',
-                  color: 'var(--color-sage)',
-                  textDecoration: 'none',
-                  border: '1px solid var(--color-sage)',
-                  padding: '0.25rem 0.5rem',
-                  borderRadius: '2px',
-                  cursor: 'pointer'
-                }}
-                className="credential-link"
-              >
-                View Credential
-              </a>
+              <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'flex-end' }}>
+                <a
+                  href={currentAchievement.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    fontSize: '0.65rem',
+                    fontFamily: 'monospace',
+                    color: 'var(--color-sage)',
+                    textDecoration: 'none',
+                    border: '1px solid var(--color-sage)',
+                    padding: '0.25rem 0.5rem',
+                    borderRadius: '2px',
+                    cursor: 'pointer'
+                  }}
+                  className="credential-link"
+                >
+                  View Credential
+                </a>
+              </div>
             )}
           </div>
 
           {/* Navigation Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.5rem', gap: '1rem' }}>
+          <div className="carousel-controls">
             <button
               onClick={handlePrevAchievement}
               style={{
@@ -328,6 +329,6 @@ export default function Projects() {
           }
         }
       `}</style>
-    </section>
+    </div>
   );
 }
